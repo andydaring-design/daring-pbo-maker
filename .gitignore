@@ -1,0 +1,6 @@
+# Never commit signing keys or build output
+*.biprivatekey
+*.pbo
+*.bisign
+__pycache__/
+*.pyc
