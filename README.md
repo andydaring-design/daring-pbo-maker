@@ -2,14 +2,24 @@
 
 A PBO tool for DayZ modding on Linux, standing in for Addon Builder. It's a single Python file with no extra packages needed.
 
-## Install (Linux Mint)
+## Install (Linux Mint): no Python or build steps
+
+1. Download **`dzpbo`** from the [latest release](https://github.com/andydaring-design/daring-pbo-maker/releases/latest).
+2. Make it executable and put it somewhere permanent:
 
 ```bash
-mkdir -p ~/.local/bin
-cp dzpbo.py ~/.local/bin/dzpbo
-chmod +x ~/.local/bin/dzpbo
-sudo apt install python3-tk      # only needed for the window
+mkdir -p ~/.local/bin && mv ~/Downloads/dzpbo ~/.local/bin/ && chmod +x ~/.local/bin/dzpbo
 ```
+
+3. Optionally, add it to the Mint menu:
+
+```bash
+~/.local/bin/dzpbo install-shortcut
+```
+
+The program is self-contained: Python and the window toolkit are bundled inside it. Running it with no arguments, or from the menu, opens the window. It's built on Ubuntu 24.04, so it runs on Linux Mint 22.x and other distributions of the same age or newer.
+
+To rebuild it after changing `dzpbo.py`, run `./build.sh`.
 
 ## Window
 

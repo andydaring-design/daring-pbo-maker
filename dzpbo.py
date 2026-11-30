@@ -26,7 +26,7 @@ import struct
 import sys
 import time
 
-VERSION = "1.0"
+VERSION = "1.1"
 
 DEFAULT_EXCLUDE = [
     "*.blend", "*.blend1", "*.blend@", "*.psd", "*.xcf", "*.kra", "*.bak", "*.tmp", "*.log",
@@ -1213,6 +1213,20 @@ def run_gui():
     root.mainloop()
 
 
+def install_shortcut():
+    """Add a menu entry (Linux Mint / any freedesktop menu) that opens the window."""
+    exe = os.path.abspath(sys.executable if getattr(sys, "frozen", False) else __file__)
+    apps = os.path.join(os.path.expanduser("~"), ".local", "share", "applications")
+    os.makedirs(apps, exist_ok=True)
+    path = os.path.join(apps, "dzpbo.desktop")
+    with open(path, "w") as f:
+        f.write("[Desktop Entry]\nType=Application\nName=dzpbo PBO Builder\n"
+                "Comment=Pack, binarize and sign DayZ PBOs\nExec=\"%s\" gui\n"
+                "Icon=package-x-generic\nTerminal=false\nCategories=Development;\n" % exe)
+    os.chmod(path, 0o755)
+    print("Added to the menu (%s). If you move dzpbo, run this again." % path)
+
+
 def _safe(fn, log):
     try:
         fn()
@@ -1263,11 +1277,14 @@ def main(argv=None):
     p.add_argument("bikey")
     p.add_argument("--bisign")
     sub.add_parser("gui", help="open the window")
+    sub.add_parser("install-shortcut", help="add dzpbo to the desktop menu")
 
     a = ap.parse_args(argv)
     try:
         if a.cmd in (None, "gui"):
             run_gui()
+        elif a.cmd == "install-shortcut":
+            install_shortcut()
         elif a.cmd == "pack":
             excl = a.exclude if a.exclude else list(DEFAULT_EXCLUDE)
             excl += a.also_exclude

@@ -4,3 +4,7 @@
 *.bisign
 __pycache__/
 *.pyc
+.buildenv/
+build/
+dist/
+*.spec
